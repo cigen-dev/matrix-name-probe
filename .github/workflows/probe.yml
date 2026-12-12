@@ -1,37 +1,28 @@
 name: probe
 on: push
 jobs:
-  plain:
+  added:
     strategy:
       matrix:
         os: [ubuntu-latest]
         beta: [x]
-        alpha: [1, 2]
-        flag: [true]
+        alpha: [1]
         include:
           - os: ubuntu-latest
-            alpha: 1
-            extra: e
-          - os: ubuntu-latest
-            beta: y
-            alpha: 3
+            beta: z
+            alpha: 4
+            extra: q
+          - alpha: 5
+            os: ubuntu-latest
+          - extra2: merged-everywhere
     runs-on: ${{ matrix.os }}
     steps:
       - run: echo ok
-  titled:
-    name: Test on ${{ matrix.os }}
+  exprname:
+    name: ${{ github.job }} build
     strategy:
       matrix:
-        os: [ubuntu-latest, ubuntu-24.04]
-        rust: [stable]
-    runs-on: ${{ matrix.os }}
-    steps:
-      - run: echo ok
-  titled-static:
-    name: Static
-    strategy:
-      matrix:
-        os: [ubuntu-latest, ubuntu-24.04]
+        os: [ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - run: echo ok
@@ -39,11 +30,10 @@ jobs:
     strategy:
       matrix:
         include:
-          - os: ubuntu-latest
-            target: x86
-          - os: ubuntu-24.04
-            target: arm
-            extra: '1.10'
+          - target: arm
+            os: ubuntu-latest
+            n: 7
+            flag: false
     runs-on: ${{ matrix.os }}
     steps:
       - run: echo ok
