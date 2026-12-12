@@ -1,0 +1,49 @@
+name: probe
+on: push
+jobs:
+  plain:
+    strategy:
+      matrix:
+        os: [ubuntu-latest]
+        beta: [x]
+        alpha: [1, 2]
+        flag: [true]
+        include:
+          - os: ubuntu-latest
+            alpha: 1
+            extra: e
+          - os: ubuntu-latest
+            beta: y
+            alpha: 3
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo ok
+  titled:
+    name: Test on ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04]
+        rust: [stable]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo ok
+  titled-static:
+    name: Static
+    strategy:
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo ok
+  rows:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86
+          - os: ubuntu-24.04
+            target: arm
+            extra: '1.10'
+    runs-on: ${{ matrix.os }}
+    steps:
+      - run: echo ok
